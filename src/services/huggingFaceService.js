@@ -1,10 +1,12 @@
 import { InferenceClient } from '@huggingface/inference';
 
-export const getProjectOverview = async (token, url) => {
+export const INFERENCE_MODEL = 'Qwen/Qwen2.5-7B-Instruct';
+
+export const getProjectOverview = async (token, readMeContent) => {
   const hf = new InferenceClient(token);
   
   const response = await hf.chatCompletion({
-    model: "Qwen/Qwen2.5-7B-Instruct",
+    model: INFERENCE_MODEL,
     messages: [
       { 
         role: "system", 
@@ -14,9 +16,9 @@ export const getProjectOverview = async (token, url) => {
         2. Key Features
         3. Tech Stack (Frameworks/Libraries)
         4. Quick Start Summary
-        Use clean Markdown. Be concise. No conversational fluff.` 
+        Use clean Markdown. Be concise. No conversational fluff. Outline headers with two dashes --, and a : and make them bold instead of real headers in md e.g. -- **Header**:` 
       },
-      { role: "user", content: `Analyze this repo: ${url}` }
+      { role: "user", content: `Analyze this github repo readme: ${readMeContent}` }
     ],
     max_tokens: 800,
     temperature: 0.3,
